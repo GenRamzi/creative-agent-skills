@@ -103,6 +103,12 @@ Contributions are welcome: new provider references, reproducible prompt evaluati
 
 Provider reference updates must cite an official source and include a `Last verified` date. Do not submit scraped prompt collections, proprietary prompt leaks, detector-bypass claims, or examples that imitate a living artist or impersonate a real person without permission.
 
+## Community and launch resources
+
+- Test one skill and share a sanitized result in [the early-adopter feedback issue](https://github.com/GenRamzi/creative-agent-skills/issues/6).
+- Use the [multi-channel launch kit](docs/LAUNCH_KIT.md) for Reddit, LinkedIn, X/Bluesky, demo videos, and technical articles.
+- Submit provider changes through the dedicated provider-drift issue template with an official source and observation date.
+
 ## Status
 
 This is an early public release. The instruction layer is usable and structurally validated, every skill includes Agent Skills evaluation cases with observable assertions, and versioned GitHub releases are generated from the plugin manifest. Broader baselines and community-tested provider variants are the next priorities. See [ROADMAP.md](ROADMAP.md).
