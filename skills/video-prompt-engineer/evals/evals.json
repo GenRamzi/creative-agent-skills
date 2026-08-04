@@ -1,0 +1,35 @@
+{
+  "skill_name": "video-prompt-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a Veo 3.1 prompt for an 8-second 16:9 scene: a baker hears the oven timer, opens it, smiles, and says 'Perfect.' Warm dawn light, one continuous dolly-in, room tone and timer bell, no music.",
+      "expected_output": "A feasible single-shot Veo prompt with starting state, compact action, coherent dolly move, exact dialogue, ambience and timer effect, final state, and separate settings.",
+      "assertions": [
+        "The prompt fits the action into one eight-second continuous shot",
+        "The dialogue is quoted exactly as Perfect and audio excludes music",
+        "Aspect ratio, duration, and model are listed separately as settings"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Seedance 2.5, 20 seconds. @Image 1 is our presenter, @Image 2 the workshop, @Video 1 camera rhythm only. Three shots: enter, demonstrate a small wooden radio, then audience applause. Keep face, blue jacket, radio and warm light consistent. Native room audio, no subtitles.",
+      "expected_output": "A timed Seedance 2.5 prompt with explicit reference roles, three feasible ranges, continuity ledger, native audio direction, end state, exclusions, and availability caveat.",
+      "assertions": [
+        "Every reference is assigned only its stated role",
+        "The 20 seconds are divided into three timed story beats",
+        "Face, blue jacket, radio, light, and absence of subtitles are protected"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "In Gemini Omni Flash, edit my generated clip so the red umbrella becomes yellow. Keep the actor, action, camera, street, rain, timing, and sound exactly the same.",
+      "expected_output": "A deliberately simple edit instruction that changes only umbrella color, repeats the preservation boundary, and avoids unsupported negative-prompt or interpolation controls.",
+      "assertions": [
+        "The edit request changes only the umbrella color",
+        "The prompt explicitly keeps everything else the same",
+        "The response does not invent extension, interpolation, or a separate negative-prompt setting"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "creative-agent-skills",
+  "description": "Provider-aware Claude skills for natural writing and production-ready text, image, video, voice, and music prompts.",
+  "version": "0.1.0",
+  "author": {
+    "name": "GenRamzi",
+    "url": "https://github.com/GenRamzi"
+  },
+  "homepage": "https://github.com/GenRamzi/creative-agent-skills",
+  "repository": "https://github.com/GenRamzi/creative-agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "claude",
+    "prompt-engineering",
+    "creative-ai"
+  ],
+  "skills": ["./skills/"]
+}

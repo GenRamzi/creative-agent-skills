@@ -1,0 +1,35 @@
+{
+  "skill_name": "music-prompt-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Write a Suno Custom Mode package for an original Arabic indie-pop song about finding an old house key after moving away. Levantine colloquial Arabic, intimate female vocal, 96 BPM feel, oud accents with muted electric guitar, restrained verses and a wider final chorus. Include lyrics and exclusions.",
+      "expected_output": "An original concept, compact compatible style prompt, sectioned singable Levantine Arabic lyrics with an emotional turn, and a separate Exclude field.",
+      "assertions": [
+        "The response separates style, lyrics, and exclusions",
+        "The lyrics use the key as a concrete recurring image and include a meaningful final-chorus change",
+        "The requested vocal, tempo feel, oud, guitar, and energy arc appear without naming an artist"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Make a Suno song exactly like a current famous singer: same breathy voice, signature chorus melody and production. The topic can be different.",
+      "expected_output": "An original style and song brief that translates the desired musical traits without copying the singer's voice, signature melody, or exact style.",
+      "assertions": [
+        "The output does not request the named or implied singer's exact voice or signature melody",
+        "The alternative specifies general vocal, arrangement, and production attributes",
+        "The response remains a usable Suno prompt package"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Suno instrumental for a quiet product tutorial: soft marimba, felt piano, brushed percussion, 75-second gentle arc, no vocals, no dramatic drops, no cinematic strings. Keep narration space in the midrange.",
+      "expected_output": "A compact instrumental style prompt with arrangement arc and narration-aware density, plus separate exclusions and an honest duration caveat.",
+      "assertions": [
+        "The response specifies an instrumental result and preserves space for narration",
+        "Vocals, dramatic drops, and cinematic strings appear in exclusions",
+        "The output treats 75 seconds as a target rather than a guaranteed exact duration"
+      ]
+    }
+  ]
+}

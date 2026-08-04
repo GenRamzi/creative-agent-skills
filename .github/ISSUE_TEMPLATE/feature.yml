@@ -1,0 +1,35 @@
+name: Feature proposal
+description: Propose a focused improvement to an existing workflow.
+title: "[Feature]: "
+labels: [enhancement, triage]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: User problem
+      description: Describe the real workflow and current failure, not only a proposed solution.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed behavior
+      description: State observable behavior and the affected skill.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence or evaluation case
+      description: Link official sources and include a sanitized reproducible example when possible.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope check
+      options:
+        - label: This proposal does not depend on private prompt leaks or unsupported claims.
+          required: true

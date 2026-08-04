@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a reproducible problem in a skill, validator, or plugin manifest.
+title: "[Bug]: "
+labels: [bug, triage]
+body:
+  - type: markdown
+    attributes:
+      value: Remove private data, credentials, and copyrighted inputs before posting.
+  - type: dropdown
+    id: skill
+    attributes:
+      label: Affected skill
+      options:
+        - natural-writing
+        - llm-prompt-engineer
+        - image-prompt-engineer
+        - video-prompt-engineer
+        - voice-prompt-engineer
+        - music-prompt-engineer
+        - prompt-evaluator
+        - Plugin or validator
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Claude Code version, provider, model, product surface, and operating system when relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Provide minimal steps and sanitized input.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed secrets and personal data.
+          required: true
+        - label: I searched existing issues.
+          required: true

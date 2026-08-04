@@ -1,0 +1,38 @@
+name: Provider documentation drift
+description: Report a changed model, control, limit, interface, or official URL.
+title: "[Provider drift]: "
+labels: [documentation, provider-drift, triage]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider and model
+    validations:
+      required: true
+  - type: input
+    id: surface
+    attributes:
+      label: Product surface and region
+      description: UI, API, app, plan, and region when relevant.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Official source URL
+    validations:
+      required: true
+  - type: textarea
+    id: changed
+    attributes:
+      label: What changed
+      description: Quote only the minimum needed and explain which repository statement is stale.
+    validations:
+      required: true
+  - type: input
+    id: observed
+    attributes:
+      label: Date observed
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true

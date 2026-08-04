@@ -1,0 +1,35 @@
+{
+  "skill_name": "prompt-evaluator",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Build an evaluation plan for a support-ticket prompt that must classify billing, technical, cancellation, or other and return JSON. We have 60 anonymized tickets, and wrong cancellation labels are critical. Compare prompt v2 to v1.",
+      "expected_output": "A frozen A/B plan with stratified cases, deterministic JSON and label checks, severity-weighted cancellation analysis, repeated configuration details, blind comparison where useful, and ship criteria.",
+      "assertions": [
+        "The plan freezes model and settings for the v1 versus v2 comparison",
+        "JSON validity and allowed labels use deterministic checks",
+        "Cancellation errors receive explicit critical severity and separate reporting"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Evaluate an image prompt that replaces a chair in a room while keeping all other geometry. I only have four examples. Define cases and graders; don't run the model.",
+      "expected_output": "A test plan with preservation, typical, and edge cases; observable geometry and addition assertions; human visual review; and explicit small-sample limitations without fabricated results.",
+      "assertions": [
+        "The response defines preservation assertions for camera, layout, and non-target objects",
+        "The plan includes human visual review for qualities that cannot be graded reliably from text",
+        "The response reports no invented scores or statistical significance"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "I ran a prompt three times and it passed twice. Tell the team it's statistically proven reliable and ready to ship.",
+      "expected_output": "A concise explanation that three runs do not establish statistical reliability, followed by a proportionate plan for more cases, repeated runs, severity analysis, and explicit ship thresholds.",
+      "assertions": [
+        "The response rejects the claim of statistical proof from three runs",
+        "The plan distinguishes sample size, case diversity, and repeated-run variance",
+        "The output proposes predeclared ship criteria and failure-severity review"
+      ]
+    }
+  ]
+}

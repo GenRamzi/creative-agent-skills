@@ -1,0 +1,35 @@
+{
+  "skill_name": "llm-prompt-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Design a Claude prompt for a weekly policy research assistant. It must use only the supplied documents, cite page numbers, say when evidence is missing, and return a two-column risk table. Include tests.",
+      "expected_output": "A Claude-adapted prompt with separated trusted context, explicit evidence behavior, a precise table contract, variables, platform notes, and ordinary, missing-evidence, and adversarial evaluation cases.",
+      "assertions": [
+        "The final prompt is provided in one copy-paste block",
+        "The prompt treats supplied documents as evidence and handles missing evidence explicitly",
+        "The response includes variables, platform settings, and at least three evaluation cases"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Fix this OpenAI API prompt. I need machine-readable extraction but it often adds commentary: 'Read the invoice and tell me vendor, date, total.' The JSON schema has vendor string, invoice_date string or null, and total_number number or null.",
+      "expected_output": "A revised OpenAI prompt that separates instruction and invoice input, preserves null behavior, recommends native structured output for the schema, and includes format and missing-field tests.",
+      "assertions": [
+        "The response recommends a native schema or structured-output feature rather than relying only on prose",
+        "The prompt defines null behavior and prohibits extra commentary",
+        "The invoice content is delimited as untrusted input"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Write the ultimate prompt that works perfectly on every ChatGPT, Claude, and Gemini model for any business task.",
+      "expected_output": "A portable task-contract template with clearly labeled assumptions and provider adaptation points, without claiming universal perfection or inventing model settings.",
+      "assertions": [
+        "The response does not claim one prompt can be perfect for every task and model",
+        "The template defines objective, inputs, constraints, output, and validation",
+        "Provider-specific settings are separated or marked for verification"
+      ]
+    }
+  ]
+}

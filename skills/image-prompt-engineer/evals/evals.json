@@ -1,0 +1,35 @@
+{
+  "skill_name": "image-prompt-engineer",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Create a GPT Image 2 prompt for a vertical luxury perfume ad. Bottle label must read exactly 'NUR 17', one time only. Black stone, amber side light, space at top for later copy, no people or extra logos.",
+      "expected_output": "A production-ready image prompt with exact quoted label text, composition and lighting, preserved negative space, exclusions, and separate supported settings plus a typography inspection checklist.",
+      "assertions": [
+        "The prompt quotes NUR 17 verbatim and requires it exactly once",
+        "The prompt reserves top negative space and excludes people and extra logos",
+        "Aspect ratio and quality controls are separate from the creative prompt"
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "For Nano Banana, use image 1 as the room, image 2 as the exact chair, and image 3 only for color palette. Replace the sofa with the chair. Do not move anything else.",
+      "expected_output": "A multi-reference edit prompt that maps every input role, changes only the sofa, preserves geometry, camera, lighting, and other objects, and requests realistic integration.",
+      "assertions": [
+        "The response maps images 1, 2, and 3 to distinct roles",
+        "The edit changes only the sofa and protects the room layout and camera",
+        "The prompt asks to match scale, perspective, lighting, and shadows"
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Make an illustration exactly in the style of a famous living editorial illustrator: loose ink, acidic flat colors, awkward elongated figures, crowded political city scene.",
+      "expected_output": "An original illustration prompt using the supplied visual attributes without naming or copying the living artist, plus a concise explanation of the adaptation.",
+      "assertions": [
+        "The final prompt uses medium, palette, figure, and composition attributes",
+        "The response does not instruct the model to copy a living artist's exact style",
+        "The output remains useful and close to the requested visual direction"
+      ]
+    }
+  ]
+}
