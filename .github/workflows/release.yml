@@ -1,0 +1,79 @@
+name: Release Creative Agent Skills
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .claude-plugin/plugin.json
+      - .claude-plugin/marketplace.json
+      - CHANGELOG.md
+      - .github/workflows/release.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-creative-agent-skills
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Validate and create release
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+
+      - name: Validate skills and manifests
+        run: python scripts/validate_skills.py
+
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Read plugin version
+        id: plugin
+        shell: bash
+        run: |
+          python <<'PY' >> "$GITHUB_OUTPUT"
+          import json
+          from pathlib import Path
+          plugin = json.loads(Path('.claude-plugin/plugin.json').read_text(encoding='utf-8'))
+          print(f"version={plugin['version']}")
+          PY
+
+      - name: Check GitHub release
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.plugin.outputs.version }}" >/dev/null 2>&1; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create GitHub release
+        if: steps.release.outputs.exists != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v${{ steps.plugin.outputs.version }}" \
+            --target "$GITHUB_SHA" \
+            --title "Creative Agent Skills v${{ steps.plugin.outputs.version }}" \
+            --generate-notes
+
+      - name: Release summary
+        run: |
+          {
+            echo "## Creative Agent Skills v${{ steps.plugin.outputs.version }}"
+            echo
+            echo "- Release: https://github.com/${{ github.repository }}/releases/tag/v${{ steps.plugin.outputs.version }}"
+            echo "- Install: /plugin marketplace add ${{ github.repository }}"
+          } >> "$GITHUB_STEP_SUMMARY"

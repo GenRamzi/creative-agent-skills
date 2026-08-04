@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img" aria-labelledby="title desc">
+  <title id="title">Creative Agent Skills workflow</title>
+  <desc id="desc">A creative brief is transformed by a focused skill into a final prompt, settings, constraints, references, and a validation checklist.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#0B1020"/>
+      <stop offset="1" stop-color="#17113A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="560" rx="30" fill="url(#bg)"/>
+  <text x="600" y="70" text-anchor="middle" fill="#F8FAFC" font-family="ui-sans-serif, system-ui, sans-serif" font-size="34" font-weight="700">From creative brief to production-ready package</text>
+
+  <g font-family="ui-sans-serif, system-ui, sans-serif">
+    <rect x="65" y="155" width="250" height="220" rx="24" fill="#111827" stroke="#475569" stroke-width="2"/>
+    <text x="190" y="205" text-anchor="middle" fill="#A78BFA" font-size="24" font-weight="700">CREATIVE BRIEF</text>
+    <text x="95" y="255" fill="#CBD5E1" font-size="19">• Goal and audience</text>
+    <text x="95" y="292" fill="#CBD5E1" font-size="19">• Provider and mode</text>
+    <text x="95" y="329" fill="#CBD5E1" font-size="19">• References and limits</text>
+
+    <path d="M340 265h110" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round"/>
+    <path d="M430 245l25 20-25 20" fill="none" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="475" y="125" width="250" height="280" rx="28" fill="#312E81" stroke="#A78BFA" stroke-width="3"/>
+    <circle cx="600" cy="205" r="53" fill="#6D5EF5"/>
+    <path d="M570 210l22 22 42-54" fill="none" stroke="#F8FAFC" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="600" y="300" text-anchor="middle" fill="#F8FAFC" font-size="25" font-weight="700">FOCUSED SKILL</text>
+    <text x="600" y="338" text-anchor="middle" fill="#C4B5FD" font-size="18">provider-aware workflow</text>
+
+    <path d="M750 265h110" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round"/>
+    <path d="M840 245l25 20-25 20" fill="none" stroke="#8B5CF6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="885" y="115" width="250" height="300" rx="24" fill="#111827" stroke="#475569" stroke-width="2"/>
+    <text x="1010" y="165" text-anchor="middle" fill="#34D399" font-size="24" font-weight="700">DELIVERY</text>
+    <text x="915" y="215" fill="#CBD5E1" font-size="19">✓ Final prompt</text>
+    <text x="915" y="253" fill="#CBD5E1" font-size="19">✓ Platform settings</text>
+    <text x="915" y="291" fill="#CBD5E1" font-size="19">✓ Reference map</text>
+    <text x="915" y="329" fill="#CBD5E1" font-size="19">✓ Hard constraints</text>
+    <text x="915" y="367" fill="#CBD5E1" font-size="19">✓ Validation checklist</text>
+  </g>
+
+  <text x="600" y="495" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20">writing · LLM · image · video · voice · music · evaluation</text>
+</svg>

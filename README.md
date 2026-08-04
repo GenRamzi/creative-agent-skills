@@ -1,26 +1,19 @@
 # Creative Agent Skills
 
 [![Validate](https://github.com/GenRamzi/creative-agent-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/GenRamzi/creative-agent-skills/actions/workflows/validate.yml)
+[![Release](https://img.shields.io/github/v/release/GenRamzi/creative-agent-skills)](https://github.com/GenRamzi/creative-agent-skills/releases)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/standard-Agent%20Skills-6f42c1)](https://agentskills.io)
 
 An open-source Claude Code plugin with focused Agent Skills for natural writing and provider-aware prompt engineering across text, image, video, voice, and music systems.
 
-The project turns a creative brief into a usable prompt package: final prompt, variables, platform settings, constraints, assumptions, and a validation checklist. Provider details are isolated in dated references so the shared workflow remains stable as models change.
+The project turns a creative brief into a usable prompt package: final prompt, variables, platform settings, constraints, assumptions, reference mappings, and a validation checklist. Provider details are isolated in dated references so the shared workflow remains stable as models change.
+
+<p align="center">
+  <img src="docs/demo.svg" width="900" alt="A creative brief passing through a focused skill into a production-ready prompt package">
+</p>
 
 > اقرأ [النسخة العربية](README.ar.md).
-
-## Skill catalog
-
-| Skill | Use it for | Provider references |
-| --- | --- | --- |
-| `natural-writing` | Clear, specific, audience-aware prose and editorial revision | Provider-neutral |
-| `llm-prompt-engineer` | Reliable prompts and system instructions | Claude, OpenAI, Gemini |
-| `image-prompt-engineer` | Generation, editing, compositing, and text-in-image briefs | GPT Image 2, Nano Banana |
-| `video-prompt-engineer` | Shot plans, motion, continuity, references, and audio direction | Gemini Omni Flash, Veo 3.1, Seedance 2.0/2.5, Kling |
-| `voice-prompt-engineer` | Voice design, delivery direction, pronunciation, and dialogue | ElevenLabs v3 |
-| `music-prompt-engineer` | Song concepts, styles, structure, lyrics, and exclusions | Suno |
-| `prompt-evaluator` | Rubric-based prompt tests and regression cases | Provider-neutral |
 
 ## Install in Claude Code
 
@@ -32,14 +25,38 @@ Add the GitHub repository as a marketplace, install the plugin, then reload it:
 /reload-plugins
 ```
 
-Invoke a skill directly, for example:
+Start with the video workflow:
 
 ```text
 /creative-agent-skills:video-prompt-engineer
-Create a 16:9 product film for Seedance 2.5 from three reference images.
+Create one continuous 8-second product shot for an unbranded stainless-steel bottle. Separate the creative prompt from platform settings and include a fallback plan.
 ```
 
 Claude can also load a skill automatically when the request matches its description.
+
+## See complete examples
+
+The [`examples/`](examples/README.md) directory contains compact, reviewable packages for:
+
+- natural-writing revision before and after;
+- one-shot AI video production;
+- a tightly scoped image edit;
+- voice design and delivery direction;
+- rubric-based prompt evaluation and regression testing.
+
+These examples demonstrate the output contract without treating model names or product controls as permanent facts.
+
+## Skill catalog
+
+| Skill | Use it for | Provider references |
+| --- | --- | --- |
+| `video-prompt-engineer` | Shot plans, motion, continuity, references, and audio direction | Gemini Omni Flash, Veo 3.1, Seedance 2.0/2.5, Kling |
+| `image-prompt-engineer` | Generation, editing, compositing, and text-in-image briefs | GPT Image 2, Nano Banana |
+| `natural-writing` | Clear, specific, audience-aware prose and editorial revision | Provider-neutral |
+| `llm-prompt-engineer` | Reliable prompts and system instructions | Claude, OpenAI, Gemini |
+| `voice-prompt-engineer` | Voice design, delivery direction, pronunciation, and dialogue | ElevenLabs v3 |
+| `music-prompt-engineer` | Song concepts, styles, structure, lyrics, and exclusions | Suno |
+| `prompt-evaluator` | Rubric-based prompt tests and regression cases | Provider-neutral |
 
 ## What a skill returns
 
@@ -50,7 +67,7 @@ Creative prompt skills use a common delivery contract:
 3. Separate platform settings that do not belong in the prose prompt.
 4. Variables or reference mappings for reuse.
 5. Hard constraints and preservation rules.
-6. A short validation checklist and, when useful, one controlled variant.
+6. A short validation checklist and, when useful, one controlled variant or fallback.
 
 ## Design principles
 
@@ -88,7 +105,7 @@ Provider reference updates must cite an official source and include a `Last veri
 
 ## Status
 
-This is an early public release. The instruction layer is usable and structurally validated, and every skill includes three Agent Skills evaluation cases with observable assertions. Running broader baselines and adding community-tested provider variants are the next priorities. See [ROADMAP.md](ROADMAP.md).
+This is an early public release. The instruction layer is usable and structurally validated, every skill includes Agent Skills evaluation cases with observable assertions, and versioned GitHub releases are generated from the plugin manifest. Broader baselines and community-tested provider variants are the next priorities. See [ROADMAP.md](ROADMAP.md).
 
 ## License
 
