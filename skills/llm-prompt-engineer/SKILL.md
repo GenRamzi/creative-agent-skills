@@ -1,6 +1,7 @@
 ---
 name: llm-prompt-engineer
 description: Design, debug, or improve reliable prompts and system instructions for major language models. Use for Claude, OpenAI or ChatGPT, Gemini, structured outputs, few-shot examples, agent workflows, prompt templates, or prompt failures.
+compatibility: Designed for Claude Code or compatible Agent Skills clients. Network access is required when consulting current provider documentation or testing prompts with remote language-model services.
 ---
 
 # LLM prompt engineer
