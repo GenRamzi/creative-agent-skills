@@ -26,3 +26,10 @@ jobs:
 
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+
+      - name: Audit Agent Skills with SkillConform
+        uses: GenRamzi/skillconform@v0.1.1
+        with:
+          path: skills
+          mode: audit
+          fail-on: warning

@@ -89,8 +89,9 @@ def validate_skill(skill_dir: Path) -> list[str]:
     metadata, body, parse_errors = parse_frontmatter(entrypoint)
     errors.extend(parse_errors)
 
-    allowed_keys = {"name", "description"}
-    missing = allowed_keys - metadata.keys()
+    required_keys = {"name", "description"}
+    allowed_keys = required_keys | {"compatibility"}
+    missing = required_keys - metadata.keys()
     extra = metadata.keys() - allowed_keys
     if missing:
         errors.append(f"{entrypoint}: missing frontmatter keys: {', '.join(sorted(missing))}")
@@ -99,12 +100,15 @@ def validate_skill(skill_dir: Path) -> list[str]:
 
     name = metadata.get("name", "")
     description = metadata.get("description", "")
+    compatibility = metadata.get("compatibility", "")
     if name and not NAME_RE.fullmatch(name):
         errors.append(f"{entrypoint}: name must be lowercase kebab-case")
     if name and name != skill_dir.name:
         errors.append(f"{entrypoint}: name '{name}' must match directory '{skill_dir.name}'")
     if description and not 30 <= len(description) <= 1024:
         errors.append(f"{entrypoint}: description must be between 30 and 1024 characters")
+    if "compatibility" in metadata and not 1 <= len(compatibility) <= 500:
+        errors.append(f"{entrypoint}: compatibility must be between 1 and 500 characters")
     if not body.strip():
         errors.append(f"{entrypoint}: instruction body is empty")
     if len(entrypoint.read_text(encoding="utf-8").splitlines()) > 500:

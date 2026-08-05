@@ -1,6 +1,7 @@
 ---
 name: voice-prompt-engineer
 description: Design prompts and scripts for synthetic speech and voices. Use for ElevenLabs v3, voice design, narration, delivery direction, pronunciation, pacing, audio tags, dialogue, or text-to-speech troubleshooting.
+compatibility: Designed for Claude Code or compatible Agent Skills clients. Network access is required when consulting current provider documentation or using remote text-to-speech services.
 ---
 
 # Voice prompt engineer

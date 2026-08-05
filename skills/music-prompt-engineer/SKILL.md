@@ -1,6 +1,7 @@
 ---
 name: music-prompt-engineer
 description: Create prompts and original song briefs for generative music. Use for Suno, song concepts, style prompts, instrumentation, arrangement, vocals, lyrics, sections, exclusions, or improving a music generation result.
+compatibility: Designed for Claude Code or compatible Agent Skills clients. Network access is required when consulting current provider documentation or using remote generative-music services.
 ---
 
 # Music prompt engineer

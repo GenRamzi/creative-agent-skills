@@ -1,6 +1,7 @@
 ---
 name: image-prompt-engineer
 description: Create or improve prompts for AI image generation and editing. Use for GPT Image, ChatGPT images, Nano Banana, Gemini image models, product shots, characters, posters, text in images, compositing, style transfer, or precise image edits.
+compatibility: Designed for Claude Code or compatible Agent Skills clients. Network access is required when consulting current provider documentation or using remote image-generation services.
 ---
 
 # Image prompt engineer

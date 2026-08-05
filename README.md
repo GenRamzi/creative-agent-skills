@@ -97,6 +97,8 @@ If Claude Code is installed, also run its native validator:
 claude plugin validate .
 ```
 
+The repository also audits every published skill with [SkillConform](https://github.com/GenRamzi/skillconform) in GitHub Actions, providing an independent conformance and deterministic security-review layer.
+
 ## Contributing
 
 Contributions are welcome: new provider references, reproducible prompt evaluations, translations, documentation corrections, and focused improvements to existing skills. Read [CONTRIBUTING.md](CONTRIBUTING.md) and [GOVERNANCE.md](GOVERNANCE.md) before opening a pull request.
@@ -108,6 +110,14 @@ Provider reference updates must cite an official source and include a `Last veri
 - Test one skill and share a sanitized result in [the early-adopter feedback issue](https://github.com/GenRamzi/creative-agent-skills/issues/6).
 - Use the [multi-channel launch kit](docs/LAUNCH_KIT.md) for Reddit, LinkedIn, X/Bluesky, demo videos, and technical articles.
 - Submit provider changes through the dedicated provider-drift issue template with an official source and observation date.
+
+## Ecosystem, adoption, and partnerships
+
+Creative Agent Skills and [SkillConform](https://github.com/GenRamzi/skillconform) form a small open-source stack: this repository packages production workflows, while SkillConform checks their structure, references, permissions, and deterministic security signals in CI.
+
+For the problem statement, target users, differentiators, measurable adoption milestones, partnership paths, and due-diligence links, read the [project brief](docs/PROJECT_BRIEF.md).
+
+The highest-value contributions now are reproducible installation reports, with-skill versus baseline evaluations, sanitized user examples, provider corrections backed by first-party sources, and external marketplace listings.
 
 ## Status
 

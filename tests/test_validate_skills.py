@@ -47,6 +47,21 @@ class RepositoryValidationTests(unittest.TestCase):
             errors = VALIDATOR.validate_skill(skill)
             self.assertTrue(any("does not exist" in error for error in errors), errors)
 
+    def test_accepts_standard_compatibility_frontmatter(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            skill = Path(temporary) / "network-skill"
+            skill.mkdir()
+            (skill / "SKILL.md").write_text(
+                "---\n"
+                "name: network-skill\n"
+                "description: Use this skill for a valid network-requirement fixture.\n"
+                "compatibility: Requires network access to a remote model provider.\n"
+                "---\n\n"
+                "Follow the instructions.\n",
+                encoding="utf-8",
+            )
+            self.assertEqual([], VALIDATOR.validate_skill(skill))
+
     def test_rejects_extra_frontmatter_keys(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
             skill = Path(temporary) / "extra-key"
@@ -62,6 +77,22 @@ class RepositoryValidationTests(unittest.TestCase):
             )
             errors = VALIDATOR.validate_skill(skill)
             self.assertTrue(any("unsupported frontmatter" in error for error in errors), errors)
+
+    def test_rejects_overlong_compatibility(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            skill = Path(temporary) / "long-compatibility"
+            skill.mkdir()
+            (skill / "SKILL.md").write_text(
+                "---\n"
+                "name: long-compatibility\n"
+                "description: Use this skill for an invalid compatibility-length fixture.\n"
+                f"compatibility: {'x' * 501}\n"
+                "---\n\n"
+                "Follow the instructions.\n",
+                encoding="utf-8",
+            )
+            errors = VALIDATOR.validate_skill(skill)
+            self.assertTrue(any("compatibility must be" in error for error in errors), errors)
 
     def test_json_loader_rejects_duplicate_keys(self) -> None:
         with tempfile.TemporaryDirectory() as temporary:
