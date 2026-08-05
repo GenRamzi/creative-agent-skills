@@ -1,6 +1,7 @@
 ---
 name: video-prompt-engineer
 description: Create or improve prompts for AI video generation and editing. Use for Gemini Omni Flash, Veo, Seedance, Kling, text-to-video, image-to-video, reference video, shot plans, camera motion, continuity, native audio, or video edits.
+compatibility: Designed for Claude Code or compatible Agent Skills clients. Network access is required when consulting current provider documentation or using remote video-generation services.
 ---
 
 # Video prompt engineer
